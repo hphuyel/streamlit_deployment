@@ -19,7 +19,7 @@ def load_data():
 df = load_data()
 
 # Convert "Order Date" to datetime (YYYY-MM-DD) format, specify it explicitly
-df["Order Date"] = pd.to_datetime(df["Order Date"], monthfirst=True,  errors="coerce")
+df["Order Date"] = pd.to_datetime(df["Order Date"], yearfirst=True,  errors="coerce")
 df = df.dropna(subset=["Order Date"])
 
 # Extract Year from "Order Date"
