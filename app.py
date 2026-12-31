@@ -19,7 +19,7 @@ def load_data():
 df = load_data()
 
 # Convert "Order Date" to datetime (YYYY-MM-DD) format, specify it explicitly
-df["Order Date"] = pd.to_datetime(df["Order Date"], yearfirst=True,  errors="coerce")
+df["Order Date"] = pd.to_datetime(df["Order Date"], monthfirst=True,  errors="coerce")
 df = df.dropna(subset=["Order Date"])
 
 # Extract Year from "Order Date"
@@ -33,7 +33,7 @@ region = st.sidebar.multiselect("Select Region", df["Region"].unique(), default=
 # filter the data
 filtered_df = df[(df["Year"] == year) & (df["Region"].isin(region))]
 
-# 
+# Calculate key metrics for the filtered data
 total_sales = int(filtered_df["Sales"].sum())
 total_profit = int(filtered_df["Profit"].sum())
 total_customers = filtered_df["Customer ID"].nunique()
